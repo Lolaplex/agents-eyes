@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agents-eyes"
+version = "0.1.0"
+description = "Eyes for AI coding agents: strictly read-only visual perception (capture, privacy mask, accessibility tree, OCR)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Lolaplex" }]
+requires-python = ">=3.10"
+dependencies = [
+    "agents-workspace>=0.3.0,<1",
+]
+keywords = ["mcp", "agents", "eyes", "screen-capture", "accessibility", "ocr", "privacy"]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://github.com/Lolaplex/agents-eyes"
+Repository = "https://github.com/Lolaplex/agents-eyes"
+"Bug Tracker" = "https://github.com/Lolaplex/agents-eyes/issues"
+
+[project.scripts]
+agents-eyes = "agents_eyes.__main__:main"
+
+[project.optional-dependencies]
+ocr = [
+    "rapidocr-onnxruntime>=1.3.0",
+]
+capture = [
+    "mss>=9.0.0",
+    "Pillow>=10.0.0",
+]
+mcp = [
+    "mcp>=1.0.0,<2",
+]
+test = [
+    "pytest>=8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
